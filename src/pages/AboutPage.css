@@ -1,0 +1,92 @@
+/* ── About Page ──────────────────────────────────────────────────────────── */
+.about { min-height: 100vh; background: var(--bg); }
+
+.about__mission {
+  max-width: 760px; margin: -22px auto 0;
+  padding: 0 clamp(12px,3vw,24px) clamp(20px,3vw,32px);
+  position: relative; z-index: 1;
+}
+.about__mission-card {
+  background: var(--surface); border-radius: var(--radius-lg);
+  padding: clamp(24px,5vw,40px); text-align: center; box-shadow: var(--shadow-md);
+  animation: slideUp 0.35s ease both;
+}
+.about__mission-title { font-size: clamp(20px,4vw,26px); font-weight: 800; margin: 14px 0 12px; }
+.about__mission-text  { color: var(--text-mid); font-size: clamp(14px,2vw,16px); line-height: 1.7; max-width: 600px; margin: 0 auto; }
+
+/* Stats */
+.about__stats {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+  padding: 0 clamp(12px,3vw,24px) clamp(20px,3vw,32px);
+  max-width: 1000px; margin: 0 auto;
+}
+.about__stat-card {
+  background: var(--surface); border-radius: var(--radius-md);
+  padding: clamp(16px,3vw,22px) clamp(14px,2vw,20px); text-align: center;
+  box-shadow: var(--shadow-sm); flex: 1; min-width: 120px; max-width: 200px;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.about__stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.about__stat-icon  { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.about__stat-num   { font-size: clamp(20px,3.5vw,24px); font-weight: 900; }
+.about__stat-label { font-size: 12px; color: var(--text-light); font-weight: 600; }
+
+/* Two col */
+.about__two-col {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  max-width: 1000px; margin: 0 auto; padding: 0 clamp(12px,3vw,24px) clamp(20px,3vw,32px);
+}
+.about__card {
+  background: var(--surface); border-radius: var(--radius-lg);
+  padding: clamp(20px,4vw,32px); box-shadow: var(--shadow-md);
+  animation: slideUp 0.4s ease both;
+}
+.about__card-title { font-size: clamp(17px,3vw,20px); font-weight: 800; margin-bottom: 20px; }
+
+/* Values */
+.about__value { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.about__value-title { display: block; font-size: 14px; font-weight: 800; color: var(--text-dark); margin-bottom: 3px; }
+.about__value-desc  { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+
+/* Timeline */
+.about__tl-item { display: flex; gap: 12px; align-items: flex-start; }
+.about__tl-year { font-size: 12px; font-weight: 800; color: var(--brand); width: 36px; padding-top: 1px; flex-shrink: 0; }
+.about__tl-spine { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.about__tl-dot  { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); flex-shrink: 0; }
+.about__tl-line { width: 2px; flex: 1; background: var(--border); margin: 4px 0; }
+.about__tl-text { font-size: 13px; color: var(--text-mid); line-height: 1.5; padding-bottom: 14px; }
+
+/* Team */
+.about__team { max-width: 1000px; margin: 0 auto; padding: 0 clamp(12px,3vw,24px) clamp(20px,3vw,32px); }
+.about__section-title { font-size: clamp(18px,3vw,24px); font-weight: 800; margin-bottom: 18px; }
+.about__team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+.about__team-card {
+  background: var(--surface); border-radius: var(--radius-md);
+  padding: clamp(18px,3vw,28px) 14px; text-align: center; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  transition: transform 0.2s;
+}
+.about__team-card:hover { transform: translateY(-4px); }
+.about__team-avatar { width: 56px; height: 56px; border-radius: 50%; color: #fff; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.about__team-name { font-size: 14px; font-weight: 800; color: var(--text-dark); }
+.about__team-role { font-size: 12px; color: var(--text-light); }
+
+/* Legal */
+.about__legal { background: var(--text-dark); color: #475569; font-size: 12px; line-height: 1.7; text-align: center; padding: clamp(20px,3vw,24px) clamp(16px,5vw,40px); }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .about__two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .about__stats { gap: 10px; }
+  .about__stat-card { min-width: 100px; }
+}
+@media (max-width: 340px) {
+  .about__team-grid { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,28 @@
+/* ── Button ──────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border: none; border-radius: var(--radius-md); font-family: var(--font);
+  font-weight: 700; cursor: pointer; white-space: nowrap;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn:not(:disabled):hover { transform: translateY(-1px); }
+.btn:not(:disabled):active { transform: translateY(0); }
+
+.btn--sm  { font-size: 12px; padding: 7px 14px; }
+.btn--md  { font-size: 14px; padding: 10px 20px; }
+.btn--lg  { font-size: 15px; padding: 13px 28px; }
+.btn--full { width: 100%; }
+
+.btn--primary { background: var(--btn-color, var(--brand)); color: #fff; box-shadow: 0 4px 14px rgba(99,102,241,0.25); }
+.btn--primary:not(:disabled):hover { filter: brightness(1.08); box-shadow: 0 6px 20px rgba(99,102,241,0.35); }
+.btn--outline { background: transparent; color: var(--btn-color, var(--brand)); border: 2px solid var(--btn-color, var(--brand)); }
+.btn--outline:not(:disabled):hover { background: var(--brand-light); }
+.btn--ghost { background: var(--bg); color: var(--text-mid); border: 1.5px solid var(--border); }
+.btn--ghost:not(:disabled):hover { background: var(--border); }
+.btn--danger { background: var(--danger); color: #fff; }
+.btn--success { background: var(--success); color: #fff; }
+
+@media (max-width: 480px) {
+  .btn--lg { font-size: 14px; padding: 12px 22px; }
+}
